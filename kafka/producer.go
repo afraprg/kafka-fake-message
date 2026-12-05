@@ -1,6 +1,6 @@
 package kafka
 
-import "github.com/Shopify/sarama"
+import "github.com/IBM/sarama"
 
 // Producer sends string messages to a single Kafka topic.
 type Producer struct {
@@ -11,6 +11,7 @@ type Producer struct {
 // NewProducer connects to the given brokers. Call Close when done.
 func NewProducer(brokers []string, topic string) (*Producer, error) {
 	config := sarama.NewConfig()
+	config.Version = sarama.V4_0_0_0
 	config.Producer.Partitioner = sarama.NewRandomPartitioner
 	config.Producer.RequiredAcks = sarama.WaitForAll
 	config.Producer.Return.Successes = true
